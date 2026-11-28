@@ -11,15 +11,14 @@ app-specific or category subdirectories.
 Icons/
   *.svg
   README.md
-  SOURCES.md
   LICENSE
 ```
 
 Because the assets are served from the repository root by both consumers, a new
 icon must not reuse an existing filename. For shared brands, keep one canonical
 file and point every consumer at it. If genuinely different artwork must
-coexist, prefix the collision (for example, `service-github.svg`) and document
-it in `SOURCES.md`.
+coexist, prefix the collision (for example, `service-github.svg`) and explain
+the reason in the commit message.
 
 ## Consumers
 
@@ -42,7 +41,5 @@ Adding or replacing an icon requires:
 
 1. Adding a uniquely named SVG here.
 2. Updating the consumer's icon registry or URL helper where applicable.
-3. Updating `SOURCES.md` with provenance if the asset is third-party.
+3. Including provenance in the commit message for third-party artwork.
 4. Committing this repo first, then advancing both submodule pins to that commit.
-
-See `SOURCES.md` for upstream attribution.
