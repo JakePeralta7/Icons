@@ -16,9 +16,10 @@ Icons/
 ```
 
 Because the assets are served from the repository root by both consumers, a new
-icon must not reuse an existing filename. If two upstreams provide the same name,
-prefix the collision (for example, `ampy3-github.svg` versus `github.svg`) and
-document it in `SOURCES.md`.
+icon must not reuse an existing filename. For shared brands, keep one canonical
+file and point every consumer at it. If genuinely different artwork must
+coexist, prefix the collision (for example, `service-github.svg`) and document
+it in `SOURCES.md`.
 
 ## Consumers
 
