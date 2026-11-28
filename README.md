@@ -29,7 +29,9 @@ commit:
 git submodule add https://github.com/JakePeralta7/Icons.git web/icons
 ```
 
-Each consumer sets Vite's `publicDir` to `web/icons`, so files are available as:
+Each consumer registers a small Vite plugin that serves and emits only the SVGs
+from `web/icons` (not the submodule's `.git` directory or docs), so files are
+available as:
 
 ```text
 /<filename>.svg
