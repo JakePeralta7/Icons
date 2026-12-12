@@ -1,6 +1,6 @@
 # Icons
 
-Shared SVG assets used by Ampy3 and mcp-gateway.
+Shared SVG assets used by Plogger, Dossier, Ampy3, and mcp-gateway (each as the `web/icons` Git submodule).
 
 ## Layout
 
