@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  svg-validation:
+    name: Validate SVGs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tracked SVGs
+        run: |
+          python3 - <<'PY'
+          import re
+          import subprocess
+          import sys
+          import xml.etree.ElementTree as ET
+
+          NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*\.svg$")
+
+          raw = subprocess.run(
+              ["git", "ls-files", "-z", "*.svg"],
+              check=True,
+              capture_output=True,
+          ).stdout.decode("utf-8")
+          files = sorted(path for path in raw.split("\0") if path)
+
+          errors = []
+          seen = {}
+          for path in files:
+              if not NAME_RE.match(path):
+                  errors.append(
+                      f"{path}: filename must match {NAME_RE.pattern}"
+                  )
+              key = path.lower()
+              if key in seen:
+                  errors.append(
+                      f"{path}: case-insensitive duplicate of {seen[key]}"
+                  )
+              else:
+                  seen[key] = path
+              try:
+                  ET.parse(path)
+              except ET.ParseError as exc:
+                  errors.append(f"{path}: not well-formed XML: {exc}")
+
+          if errors:
+              print(f"FAIL: {len(errors)} problem(s) across {len(files)} SVG(s)")
+              for error in errors:
+                  print(f"  {error}")
+              sys.exit(1)
+
+          print(f"OK: {len(files)} SVG(s) checked")
+          PY
