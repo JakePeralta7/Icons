@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "icons": [
+    {
+      "filename": "agent.svg",
+      "category": "role"
+    },
+    {
+      "filename": "ampy3.svg",
+      "category": "app-mark"
+    },
+    {
+      "filename": "anthropic.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "audit.svg",
+      "category": "role"
+    },
+    {
+      "filename": "aws-light.svg",
+      "category": "brand",
+      "lightPair": "aws.svg"
+    },
+    {
+      "filename": "aws.svg",
+      "category": "brand",
+      "lightPair": "aws-light.svg"
+    },
+    {
+      "filename": "cache.svg",
+      "category": "role"
+    },
+    {
+      "filename": "clickhouse.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "database.svg",
+      "category": "role"
+    },
+    {
+      "filename": "deezer.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "docker.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "duckduckgo.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "elasticsearch.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "favicon.svg",
+      "category": "app-mark"
+    },
+    {
+      "filename": "folder.svg",
+      "category": "role"
+    },
+    {
+      "filename": "forgejo.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "generic.svg",
+      "category": "role"
+    },
+    {
+      "filename": "gitea.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "github-light.svg",
+      "category": "brand",
+      "lightPair": "github.svg"
+    },
+    {
+      "filename": "github.svg",
+      "category": "brand",
+      "lightPair": "github-light.svg"
+    },
+    {
+      "filename": "gitlab.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "grafana.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "huggingface.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "jellyfin.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "jira.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "kafka-light.svg",
+      "category": "brand",
+      "lightPair": "kafka.svg"
+    },
+    {
+      "filename": "kafka.svg",
+      "category": "brand",
+      "lightPair": "kafka-light.svg"
+    },
+    {
+      "filename": "keycloak.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "kubernetes.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "lock.svg",
+      "category": "role"
+    },
+    {
+      "filename": "logo-mark.svg",
+      "category": "app-mark"
+    },
+    {
+      "filename": "logo.svg",
+      "category": "app-mark"
+    },
+    {
+      "filename": "minio-light.svg",
+      "category": "brand",
+      "lightPair": "minio.svg"
+    },
+    {
+      "filename": "minio.svg",
+      "category": "brand",
+      "lightPair": "minio-light.svg"
+    },
+    {
+      "filename": "mongodb.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "mysql-light.svg",
+      "category": "brand",
+      "lightPair": "mysql.svg"
+    },
+    {
+      "filename": "mysql.svg",
+      "category": "brand",
+      "lightPair": "mysql-light.svg"
+    },
+    {
+      "filename": "notion-light.svg",
+      "category": "brand",
+      "lightPair": "notion.svg"
+    },
+    {
+      "filename": "notion.svg",
+      "category": "brand",
+      "lightPair": "notion-light.svg"
+    },
+    {
+      "filename": "openai-light.svg",
+      "category": "brand",
+      "lightPair": "openai.svg"
+    },
+    {
+      "filename": "openai.svg",
+      "category": "brand",
+      "lightPair": "openai-light.svg"
+    },
+    {
+      "filename": "opencode.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "playwright.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "plex.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "policy.svg",
+      "category": "role"
+    },
+    {
+      "filename": "postgres.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "prometheus.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "redis.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "s3.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "searxng.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "server.svg",
+      "category": "role"
+    },
+    {
+      "filename": "shield.svg",
+      "category": "role"
+    },
+    {
+      "filename": "slack.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "spotify.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "sqlite.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "supabase.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "tool.svg",
+      "category": "role"
+    },
+    {
+      "filename": "truenas.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "workspace.svg",
+      "category": "role"
+    },
+    {
+      "filename": "youtube.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "ytmusic.svg",
+      "category": "brand"
+    },
+    {
+      "filename": "zigbee2mqtt.svg",
+      "category": "brand"
+    }
+  ]
+}
