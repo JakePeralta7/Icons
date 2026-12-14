@@ -7,138 +7,19 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   svg-validation:
     name: Validate SVGs
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.14"
       - name: Check tracked SVGs
-        run: |
-          python3 - <<'PY'
-          import json
-          import re
-          import subprocess
-          import sys
-          import xml.etree.ElementTree as ET
-
-          NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*\.svg$")
-
-          raw = subprocess.run(
-              ["git", "ls-files", "-z", "*.svg"],
-              check=True,
-              capture_output=True,
-          ).stdout.decode("utf-8")
-          files = sorted(path for path in raw.split("\0") if path)
-
-          errors = []
-          seen = {}
-          for path in files:
-              if not NAME_RE.match(path):
-                  errors.append(
-                      f"{path}: filename must match {NAME_RE.pattern}"
-                  )
-              key = path.lower()
-              if key in seen:
-                  errors.append(
-                      f"{path}: case-insensitive duplicate of {seen[key]}"
-                  )
-              else:
-                  seen[key] = path
-              try:
-                  ET.parse(path)
-              except ET.ParseError as exc:
-                  errors.append(f"{path}: not well-formed XML: {exc}")
-
-          manifest_path = "icons.manifest.json"
-          manifest = None
-          manifest_loaded = False
-          try:
-              with open(manifest_path, encoding="utf-8") as fh:
-                  manifest = json.load(fh)
-              manifest_loaded = True
-          except FileNotFoundError:
-              errors.append(f"{manifest_path}: manifest is missing")
-          except (OSError, json.JSONDecodeError) as exc:
-              errors.append(f"{manifest_path}: cannot parse manifest: {exc}")
-
-          entries = []
-          manifest_usable = False
-          if isinstance(manifest, dict):
-              entries = manifest.get("icons")
-              if isinstance(entries, list):
-                  manifest_usable = True
-              else:
-                  errors.append(
-                      f"{manifest_path}: top-level 'icons' must be a list"
-                  )
-                  entries = []
-          elif manifest_loaded:
-              errors.append(
-                  f"{manifest_path}: top-level value must be an object"
-                  " with an 'icons' list"
-              )
-
-          manifest_by_name = {}
-          if manifest_usable:
-              for entry in entries:
-                  if not isinstance(entry, dict) or not isinstance(
-                      entry.get("filename"), str
-                  ):
-                      errors.append(
-                          f"{manifest_path}: every entry must be an object"
-                          " with a string 'filename'"
-                      )
-                      continue
-                  name = entry["filename"]
-                  if name in manifest_by_name:
-                      errors.append(f"{name}: duplicate manifest row")
-                  else:
-                      manifest_by_name[name] = entry
-              tracked = set(files)
-              for name in sorted(manifest_by_name):
-                  if name not in tracked:
-                      errors.append(
-                          f"{name}: in icons.manifest.json but no tracked"
-                          " SVG file"
-                      )
-              for path in files:
-                  if path not in manifest_by_name:
-                      errors.append(
-                          f"{path}: tracked SVG has no row in"
-                          " icons.manifest.json"
-                      )
-              for name, entry in manifest_by_name.items():
-                  partner = entry.get("lightPair")
-                  if partner is None:
-                      continue
-                  if not isinstance(partner, str) or not partner:
-                      errors.append(
-                          f"{name}: lightPair must be a non-empty string"
-                      )
-                      continue
-                  if partner not in tracked:
-                      errors.append(
-                          f"{name}: lightPair '{partner}' has no tracked"
-                          " SVG file"
-                      )
-                      continue
-                  partner_entry = manifest_by_name.get(partner)
-                  if partner_entry is None:
-                      errors.append(
-                          f"{name}: lightPair '{partner}' has no row in"
-                          " icons.manifest.json"
-                      )
-                  elif partner_entry.get("lightPair") != name:
-                      errors.append(
-                          f"{name}: lightPair '{partner}' is not reciprocal"
-                      )
-
-          if errors:
-              print(f"FAIL: {len(errors)} problem(s) across {len(files)} SVG(s)")
-              for error in errors:
-                  print(f"  {error}")
-              sys.exit(1)
-
-          print(f"OK: {len(files)} SVG(s) checked")
-          PY
+        run: python scripts/validate_icons.py

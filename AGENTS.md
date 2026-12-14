@@ -51,12 +51,15 @@ requests and fails when:
 - a filename does not match `^[a-z0-9]+(-[a-z0-9]+)*\.svg$`;
 - two tracked filenames collide case-insensitively;
 - `icons.manifest.json` does not parse, a tracked SVG has no manifest row (or
-  a row has no tracked file, or a row is duplicated), or a `lightPair` target
-  is missing or not reciprocal.
+  a row has no tracked file, or a row is duplicated, or a row's `category` is
+  not `brand`, `role`, or `app-mark`), or a `lightPair` target is missing or
+  not reciprocal.
 
-The check uses only the Python standard library, so the same block can be run
-locally from the repository root with `python3` (as in CI) or `python`
-(Windows).
+The check (`scripts/validate_icons.py`, run by CI) uses only the Python
+standard library, so it can be run locally from the repository root with
+`python3` (as in CI) or `python` (Windows). Its tests
+(`tests/test_validate_icons.py`) run with
+`python -m unittest discover -s tests -v`.
 
 ## Consumption
 

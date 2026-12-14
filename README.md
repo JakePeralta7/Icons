@@ -35,7 +35,9 @@ otherwise lives in the commit message).
 CI validates the manifest against the tracked files and fails, naming the
 offending file, when a row has no tracked file, a tracked file has no row, a
 row is duplicated, or a `lightPair` target is missing or not reciprocal. When
-adding or removing an icon, update the manifest in the same change.
+adding or removing an icon, update the manifest in the same change. Run the
+same check locally with `python scripts/validate_icons.py`, and its tests
+with `python -m unittest discover -s tests -v`.
 
 ## Consumers
 
