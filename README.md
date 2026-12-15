@@ -64,3 +64,42 @@ Adding or replacing an icon requires:
 3. Including provenance in the commit message for third-party artwork.
 4. Committing this repo first, then advancing each consumer's submodule pin to
    that commit, deliberately, one app at a time.
+
+## Consuming from the registry (GitHub Packages, 1.0.0+)
+
+From 1.0.0 this repository is also published publicly on GitHub Packages as
+`@jakeperalta7/icons`. The submodule consumption described above is the
+legacy path and remains in effect until each consumer migrates to the
+registry in its own follow-up change; nothing about existing submodule
+consumers changes at 1.0.0.
+
+Point the `@jakeperalta7` scope at the registry in the consuming app's
+`.npmrc` and supply the token through the `NODE_AUTH_TOKEN` environment
+variable — never commit a literal token (this repository's own `.npmrc`
+carries the same two lines):
+
+```ini
+@jakeperalta7:registry=https://npm.pkg.github.com/
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+- Locally, export `NODE_AUTH_TOKEN` holding a GitHub token with
+  `read:packages`. npm expands `${NODE_AUTH_TOKEN}` from the file above;
+  pnpm ignores auth settings in repository-controlled `.npmrc` files
+  (supply-chain policy), so for pnpm installs put the `_authToken` line in
+  your user-level `~/.npmrc` instead — the scoped registry line is honored
+  by both. In GitHub Actions, provide `NODE_AUTH_TOKEN` from a secret (or
+  the workflow `GITHUB_TOKEN` where it has packages access).
+- Install the version named in the CHANGELOG, e.g.
+  `pnpm add @jakeperalta7/icons@1.0.0` (or `npm install @jakeperalta7/icons@1.0.0`).
+- Adoption shape: the tarball ships the same root layout as the submodule —
+  top-level `*.svg` files plus `icons.manifest.json`, and nothing that
+  consumes them changes shape. Point the host's existing
+  `sharedIconsPlugin` `iconsDir` at the installed package root in place of
+  the submodule path, e.g. `webDir('./node_modules/@jakeperalta7/icons')`
+  instead of `webDir('./icons')`; the plugin's directory scan and manifest
+  reading apply unchanged, and host icon registries that name served URLs
+  (`/<filename>.svg`) are unaffected. Resolvers that prefer package
+  specifiers can use the subpath exports `@jakeperalta7/icons/<name>.svg`,
+  `@jakeperalta7/icons/icons.manifest.json`, and
+  `@jakeperalta7/icons/package.json`.
