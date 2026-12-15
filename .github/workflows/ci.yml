@@ -23,3 +23,5 @@ jobs:
           python-version: "3.14"
       - name: Check tracked SVGs
         run: python scripts/validate_icons.py
+      - name: Run tests
+        run: python -m unittest discover -s tests -v

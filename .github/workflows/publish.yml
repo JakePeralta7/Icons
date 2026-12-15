@@ -1,0 +1,56 @@
+name: Publish to GitHub Packages
+
+# Dormant until the user-approved live publish step: create tag v1.0.0
+# (matching package.json "version") and push it to publish this package.
+# There is no --provenance flag: npm provenance attestation is only
+# supported by the public npm registry, not GitHub Packages, so the
+# publish authenticates with the workflow GITHUB_TOKEN (packages: write).
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          registry-url: "https://npm.pkg.github.com"
+      - name: Verify tag matches package.json version
+        run: |
+          tag_version="${GITHUB_REF_NAME#v}"
+          package_version="$(node -p "require('./package.json').version")"
+          if [ "$tag_version" != "$package_version" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${package_version}"
+            exit 1
+          fi
+          echo "Tag ${GITHUB_REF_NAME} matches package.json version ${package_version}"
+      # Every ci.yml gate step runs before publish (full ci parity):
+      # SVG/manifest validation, then the unittest suite (which also
+      # asserts the package shape published here). There is no lockfile
+      # and there are no dependencies, so there is no install step.
+      - name: Check tracked SVGs
+        run: python scripts/validate_icons.py
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Publish to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm publish

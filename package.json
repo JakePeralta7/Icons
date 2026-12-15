@@ -1,0 +1,23 @@
+{
+  "name": "@jakeperalta7/icons",
+  "version": "1.0.0",
+  "description": "Shared SVG icons plus icons.manifest.json consumed by the ui-components product family, served as static assets.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JakePeralta7/Icons.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
+  "files": [
+    "*.svg",
+    "icons.manifest.json"
+  ],
+  "exports": {
+    "./*.svg": "./*.svg",
+    "./icons.manifest.json": "./icons.manifest.json",
+    "./package.json": "./package.json"
+  }
+}
